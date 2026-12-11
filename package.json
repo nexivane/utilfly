@@ -1,0 +1,51 @@
+{
+  "name": "utilfly",
+  "version": "1.0.1",
+  "description": "Standalone TypeScript helper functions for arrays, objects, strings, and types.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./array": {
+      "types": "./dist/array/index.d.ts",
+      "import": "./dist/array/index.js"
+    },
+    "./object": {
+      "types": "./dist/object/index.d.ts",
+      "import": "./dist/object/index.js"
+    },
+    "./string": {
+      "types": "./dist/string/index.d.ts",
+      "import": "./dist/string/index.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "javascript",
+    "typescript",
+    "ts",
+    "js",
+    "plugin",
+    "helpers",
+    "utils"
+  ],
+  "author": "nexivane",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vitest": "^3.2.7"
+  },
+  "homepage": "https://github.com/nexivane/utilfly",
+  "bugs": "https://github.com/nexivane/utilfly/issues"
+}
