@@ -29,15 +29,20 @@ register({ identifierName: "id" })
 ### Array Methods
 
 - `first(items)`
+- `second(items)`
 - `last(items)`
 - `findById(items, id)`
 - `findIndexById(items, id)`
 - `filterById(items, id)`
+- `clone(items)`
+- `unique(items)`
 - `compare(firstArray, secondArray)`
 - `isNotEmpty(items)`
 
 ### Object Methods
 
+- `clone(value)`
+- `compare(firstObject, secondObject)`
 - `isNotEmpty(value)`
 
 ### String Methods
