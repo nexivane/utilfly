@@ -43,8 +43,8 @@ export function clone<T>(array: readonly T[]): T[] {
 }
 
 export function compare(
-  first: readonly unknown[],
-  second: readonly unknown[],
+  first: unknown,
+  second: unknown,
 ): boolean {
   return deepCompare(first, second)
 }
