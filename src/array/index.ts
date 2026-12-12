@@ -1,4 +1,5 @@
 import { getConfig } from "../config.js"
+import { deepCompare } from "../utils/deepCompare.js"
 
 export const isNotEmpty = (value: unknown): boolean =>
   Array.isArray(value) && value.length > 0
@@ -11,8 +12,12 @@ export function first<T>(array: readonly T[]): T | undefined {
   return array[0]
 }
 
+export function second<T>(array: readonly T[]): T | undefined {
+  return array[1]
+}
+
 export function last<T>(array: readonly T[]): T | undefined {
-  return array[array.length - 1]
+  return array[array.length - 1] 
 }
 
 export function findById<T>(array: readonly T[], id: unknown): T | undefined {
@@ -33,39 +38,20 @@ export function filterById<T>(array: readonly T[], id: unknown): T[] {
   return array.filter((item => (item as Record<string, unknown> | null)?.[identifierName] === id))
 }
 
-export function compare(first: readonly unknown[], second: readonly unknown[]): boolean {
-  function deepEqual(a: unknown, b: unknown): boolean {
-    if (Object.is(a, b)) return true
-
-    if (
-      typeof a !== "object" ||
-      typeof b !== "object" ||
-      a === null ||
-      b === null
-    ) {
-      return false
-    }
-
-    const isArrayA = Array.isArray(a)
-    const isArrayB = Array.isArray(b)
-    if (isArrayA !== isArrayB) return false
-    if (isArrayA && isArrayB && (a as unknown[]).length !== (b as unknown[]).length) {
-      return false
-    }
-
-    const keysA = Object.keys(a)
-    const keysB = Object.keys(b)
-    const recordA = a as Record<string, unknown>
-    const recordB = b as Record<string, unknown>
-
-    return (
-      keysA.length === keysB.length &&
-      keysA.every(
-        (key) => Object.hasOwn(recordB, key) && deepEqual(recordA[key], recordB[key]),
-      )
-    )
-  }
-
-  return Array.isArray(first) && Array.isArray(second) && deepEqual(first, second)
+export function clone<T>(array: readonly T[]): T[] {
+  return JSON.parse(JSON.stringify(array));
 }
-  
+
+export function compare(
+  first: readonly unknown[],
+  second: readonly unknown[],
+): boolean {
+  return deepCompare(first, second)
+}
+
+export function unique<T>(arr: readonly T[]): T[] {
+  return arr.filter(
+    (item, index) =>
+      arr.findIndex((other) => compare(item, other)) === index,
+  )
+}
