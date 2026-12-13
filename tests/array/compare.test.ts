@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest"
-import { compare } from "../../src/array/index.js"
+import { array } from "../../src/index.js"
 
 describe("compare", () => {
   it("returns true for arrays with equal primitive values", () => {
-    expect(compare([1, "two", true], [1, "two", true])).toBe(true)
+    expect(array.compare([1, "two", true], [1, "two", true])).toBe(true)
   })
 
   it("returns false for arrays with different order", () => {
@@ -29,7 +29,7 @@ describe("compare", () => {
       },
     ]
 
-    expect(compare(arr1, arr2)).toBe(false)
+    expect(array.compare(arr1, arr2)).toBe(false)
   })
 
 
@@ -60,7 +60,7 @@ describe("compare", () => {
       }
     ]
 
-    expect(compare(arr1, arr2)).toBe(false)
+    expect(array.compare(arr1, arr2)).toBe(false)
   })
 
 
@@ -91,6 +91,6 @@ describe("compare", () => {
       }
     ]
 
-    expect(compare(arr1, arr2)).toBe(true)
+    expect(array.compare(arr1, arr2)).toBe(true)
   })
 })

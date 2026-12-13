@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest"
-import { isNotEmpty } from "../../src/string/index.js"
+import { string } from "../../src/index.js"
 
 describe("string isNotEmpty", () => {
   it("returns true for a nonempty string", () => {
-    expect(isNotEmpty("hello")).toBe(true)
+    expect(string.isNotEmpty("hello")).toBe(true)
   })
 
   it("returns false for an empty string or a non-string", () => {
-    expect(isNotEmpty("")).toBe(false)
-    expect(isNotEmpty(123)).toBe(false)
-    expect(isNotEmpty(null)).toBe(false)
+    expect(string.isNotEmpty("")).toBe(false)
+    expect(string.isNotEmpty(123)).toBe(false)
+    expect(string.isNotEmpty(null)).toBe(false)
   })
 })
